@@ -51,7 +51,7 @@ export default function PageShell({ image, kicker, title, intro, cta, ctaTo }: P
           <span className="text-xs sm:text-sm uppercase tracking-[0.3em] text-white/70 mb-4 inline-block hero-anim hero-fade">
             {kicker}
           </span>
-          <h1 className="text-white leading-[0.95]">
+          <h1 className="text-white leading-[0.95] title-glow">
             <span
               className="block font-playfair italic font-normal text-4xl sm:text-6xl md:text-7xl hero-anim hero-reveal"
               style={{ letterSpacing: "-0.04em", animationDelay: "0.2s" }}
@@ -60,7 +60,7 @@ export default function PageShell({ image, kicker, title, intro, cta, ctaTo }: P
             </span>
           </h1>
           <p
-            className="mt-6 text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl hero-anim hero-fade"
+            className="mt-6 text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl hero-anim hero-fade"
             style={{ animationDelay: "0.55s" }}
           >
             {intro}
@@ -69,7 +69,7 @@ export default function PageShell({ image, kicker, title, intro, cta, ctaTo }: P
             <div className="mt-8 hero-anim hero-fade" style={{ animationDelay: "0.75s" }}>
               <Link
                 to={ctaTo}
-                className="inline-flex items-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30"
+                className="inline-flex items-center gap-2 btn-primary text-sm px-7 py-3"
               >
                 <span>{cta}</span>
                 {isRtl ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}

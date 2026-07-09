@@ -52,7 +52,7 @@ export default function Hero() {
 
         {/* Layer 3: heading (z-50) */}
         <div className="absolute top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
-          <h1 className="text-white leading-[0.95]">
+          <h1 className="text-white leading-[0.95] title-glow">
             <span
               className="block font-playfair italic font-normal text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
               style={{ letterSpacing: "-0.05em", animationDelay: "0.25s" }}
@@ -88,7 +88,7 @@ export default function Hero() {
           </p>
           <button
             type="button"
-            className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 hero-anim hero-fade"
+            className="btn-primary text-sm px-7 py-3 hero-anim hero-fade"
             style={{ animationDelay: "0.85s" }}
           >
             {t("hero.cta")}

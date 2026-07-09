@@ -7,11 +7,14 @@ import FieldGuidesPage from "./pages/FieldGuides";
 import GeologyPage from "./pages/Geology";
 import PlansPage from "./pages/Plans";
 import LiveTourPage from "./pages/LiveTour";
+import GrainVignette, { GeologyMarquee } from "./components/Enhancements";
 
 function App() {
   return (
     <BrowserRouter>
+      <GrainVignette />
       <Nav />
+      <GeologyMarquee />
       <Routes>
         <Route path="/" element={<Hero />} />
         <Route path="/field-guides" element={<FieldGuidesPage />} />

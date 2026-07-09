@@ -67,14 +67,11 @@ export default function Nav() {
         </Link>
 
         {/* Center pill (desktop) */}
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2 py-2 items-center gap-1">
+        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 glass rounded-full px-2 py-2 items-center gap-1">
           <Link
             to="/"
-            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-              location.pathname === "/"
-                ? "text-white bg-white/10"
-                : "text-white/80 hover:bg-white/20 hover:text-white"
-            }`}
+            aria-current={location.pathname === "/" ? "page" : undefined}
+            className="pill-link"
           >
             {t("nav.course")}
           </Link>
@@ -84,11 +81,8 @@ export default function Nav() {
               <Link
                 key={item.key}
                 to={item.path}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  active
-                    ? "text-white bg-white/10"
-                    : "text-white/80 hover:bg-white/20 hover:text-white"
-                }`}
+                aria-current={active ? "page" : undefined}
+                className="pill-link"
               >
                 {t(`nav.${item.key}`)}
               </Link>
@@ -102,7 +96,7 @@ export default function Nav() {
           <button
             type="button"
             onClick={toggleLang}
-            className="px-3 py-1.5 rounded-full text-sm font-medium text-white/80 hover:bg-white/20 hover:text-white transition-colors flex items-center gap-1.5"
+            className="pill-link flex items-center gap-1.5"
             aria-label={t("nav.switchLanguage")}
             title={t("nav.switchLanguage")}
           >
@@ -114,7 +108,7 @@ export default function Nav() {
         {/* Right: Sign Up (desktop) */}
         <Link
           to="/signup"
-          className="hidden md:inline-block bg-white text-gray-900 text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors z-10"
+          className="hidden md:inline-block bg-white text-gray-900 text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-all hover:scale-[1.03] active:scale-95 z-10"
         >
           {t("nav.signUp")}
         </Link>
@@ -126,7 +120,7 @@ export default function Nav() {
           aria-expanded={menuOpen}
           aria-controls="mobile-drawer"
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white z-10"
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-full glass text-white z-10"
         >
           {menuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -169,11 +163,8 @@ export default function Nav() {
           <Link
             to="/"
             onClick={() => setMenuOpen(false)}
-            className={`w-full text-${isRtl ? "right" : "left"} px-4 py-3 rounded-xl font-medium ${
-              location.pathname === "/"
-                ? "text-white bg-white/10"
-                : "text-white/85 hover:bg-white/10"
-            }`}
+            aria-current={location.pathname === "/" ? "page" : undefined}
+            className={`w-full text-${isRtl ? "right" : "left"} px-4 py-3 rounded-xl font-medium text-white/85 hover:bg-white/10`}
           >
             {t("nav.course")}
           </Link>
@@ -184,11 +175,8 @@ export default function Nav() {
                 key={item.key}
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
-                className={`w-full text-${isRtl ? "right" : "left"} px-4 py-3 rounded-xl transition-colors ${
-                  active
-                    ? "text-white bg-white/10 font-medium"
-                    : "text-white/85 hover:bg-white/10"
-                }`}
+                aria-current={active ? "page" : undefined}
+                className={`w-full text-${isRtl ? "right" : "left"} px-4 py-3 rounded-xl transition-colors text-white/85 hover:bg-white/10`}
               >
                 {t(`nav.${item.key}`)}
               </Link>
@@ -209,7 +197,7 @@ export default function Nav() {
           <Link
             to="/signup"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 inline-block text-center bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors"
+            className="mt-2 inline-block text-center btn-primary px-6 py-3 text-sm"
           >
             {t("nav.signUp")}
           </Link>

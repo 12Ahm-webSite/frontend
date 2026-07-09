@@ -168,6 +168,22 @@ const en = {
     exploreMore: "Explore more",
     learnMore: "Learn more",
   },
+  marquee: {
+    items: [
+      "Granite · 2.7 Ga",
+      "Mica schist",
+      "Basalt columns",
+      "Caledonian orogeny",
+      "Stromatolites",
+      "Hoodoos",
+      "Karst dissolution",
+      "Pillow lava",
+      "Glacial striations",
+      "Migmatite",
+      "Erg deposition",
+      "Tephra fall",
+    ],
+  },
 };
 
 export type Translations = typeof en;
